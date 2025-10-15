@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bharat Script Transliterator (Offline)</title>
+  <meta name="description" content="Transliterate text across major Indic scripts fully offline. Optional extended support online." />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Bharat Script Transliterator</h1>
+    <p class="tagline">Read any script in your own script. 100% offline for major scripts. Optional online extension for more.</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="control">
+        <label for="from-script">From script</label>
+        <select id="from-script">
+          <option value="auto" selected>Auto-detect</option>
+          <option value="devanagari">Devanagari (हिन्दी/मराठी/नेपाली)</option>
+          <option value="gurmukhi">Gurmukhi (ਪੰਜਾਬੀ)</option>
+          <option value="telugu">Telugu (తెలుగు)</option>
+          <option value="malayalam">Malayalam (മലയാളം)</option>
+          <optgroup label="More scripts (load online engine)">
+            <option value="bengali">Bengali (বাংলা)</option>
+            <option value="gujarati">Gujarati (ગુજરાતી)</option>
+            <option value="kannada">Kannada (ಕನ್ನಡ)</option>
+            <option value="oriya">Odia (ଓଡ଼ିଆ)</option>
+            <option value="tamil">Tamil (தமிழ்)</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="control swap-wrap">
+        <button id="swap" title="Swap scripts" aria-label="Swap scripts">⇄</button>
+      </div>
+      <div class="control">
+        <label for="to-script">To script</label>
+        <select id="to-script">
+          <option value="devanagari" selected>Devanagari (हिन्दी/मराठी/नेपाली)</option>
+          <option value="gurmukhi">Gurmukhi (ਪੰਜਾਬੀ)</option>
+          <option value="telugu">Telugu (తెలుగు)</option>
+          <option value="malayalam">Malayalam (മലയാളം)</option>
+          <optgroup label="More scripts (load online engine)">
+            <option value="bengali">Bengali (বাংলা)</option>
+            <option value="gujarati">Gujarati (ગુજરાતી)</option>
+            <option value="kannada">Kannada (ಕನ್ನಡ)</option>
+            <option value="oriya">Odia (ଓଡ଼ିଆ)</option>
+            <option value="tamil">Tamil (தமிழ்)</option>
+          </optgroup>
+        </select>
+      </div>
+    </section>
+
+    <section class="panels">
+      <div class="panel">
+        <label for="input-text" class="panel-label">Input</label>
+        <textarea id="input-text" placeholder="Paste or type text here (any supported script)"></textarea>
+        <div class="panel-actions">
+          <button id="clear-input">Clear</button>
+          <button id="sample">Load sample</button>
+        </div>
+        <div class="panel-sub">
+          <h3>OCR (Image to text)</h3>
+          <input type="file" id="ocr-file" accept="image/*" />
+          <div class="panel-actions">
+            <button id="ocr-run" class="secondary">Recognize text from image</button>
+            <span id="ocr-status" class="status"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <label for="output-text" class="panel-label">Output</label>
+        <textarea id="output-text" readonly placeholder="Transliteration will appear here"></textarea>
+        <div class="panel-actions">
+          <button id="copy-output">Copy output</button>
+          <button id="speak-output">Speak output</button>
+          <button id="stop-speech" class="secondary">Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="transliterate">Transliterate</button>
+      <span id="status" class="status"></span>
+    </section>
+
+    <section class="extension">
+      <h2>Need more scripts?</h2>
+      <p>Click to load the extended engine (requires internet). This adds Bengali, Gujarati, Kannada, Odia, Tamil and more.</p>
+      <button id="load-extended">Load extended engine</button>
+      <span id="extended-status" class="status"></span>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Offline engine supports: Devanagari, Gurmukhi, Telugu, Malayalam. Extended engine powered by open-source transliteration library (loaded on demand).</p>
+  </footer>
+
+  <script src="assets/js/transliterator.js"></script>
+  <script src="assets/js/ocr.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
